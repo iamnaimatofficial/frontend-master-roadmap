@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Frontend Developer Roadmap - 6 Month Plan</title>
+		<style>
+			:root {
+				--primary: #2563eb;
+				--secondary: #4f46e5;
+				--accent: #8b5cf6;
+				--light: #f8fafc;
+				--dark: #1e293b;
+				--success: #10b981;
+				--warning: #f59e0b;
+				--danger: #ef4444;
+				--gray: #64748b;
+				--gray-light: #e2e8f0;
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			}
+
+			body {
+				background-color: #f1f5f9;
+				color: var(--dark);
+				line-height: 1.6;
+			}
+
+			.container {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 20px;
+			}
+
+			header {
+				background: linear-gradient(135deg, var(--primary), var(--secondary));
+				color: white;
+				padding: 2rem;
+				border-radius: 10px;
+				margin-bottom: 2rem;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+			}
+
+			h1,
+			h2,
+			h3,
+			h4 {
+				margin-bottom: 1rem;
+				color: var(--dark);
+			}
+
+			h1 {
+				font-size: 2.5rem;
+				color: white;
+			}
+
+			h2 {
+				font-size: 1.8rem;
+				border-bottom: 2px solid var(--primary);
+				padding-bottom: 0.5rem;
+				margin-top: 2rem;
+			}
+
+			h3 {
+				font-size: 1.4rem;
+				color: var(--primary);
+			}
+
+			.overview-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 20px;
+				margin-bottom: 2rem;
+			}
+
+			.card {
+				background: white;
+				border-radius: 10px;
+				padding: 1.5rem;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+				transition: transform 0.3s ease;
+			}
+
+			.card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+			}
+
+			.card-header {
+				display: flex;
+				align-items: center;
+				margin-bottom: 1rem;
+			}
+
+			.card-icon {
+				width: 40px;
+				height: 40px;
+				background: var(--primary);
+				border-radius: 8px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				margin-right: 12px;
+				color: white;
+			}
+
+			.timeline {
+				position: relative;
+				margin: 2rem 0;
+				padding-left: 30px;
+			}
+
+			.timeline::before {
+				content: '';
+				position: absolute;
+				left: 0;
+				top: 0;
+				height: 100%;
+				width: 4px;
+				background: var(--primary);
+				border-radius: 2px;
+			}
+
+			.timeline-item {
+				position: relative;
+				margin-bottom: 2rem;
+			}
+
+			.timeline-item::before {
+				content: '';
+				position: absolute;
+				left: -38px;
+				top: 5px;
+				width: 20px;
+				height: 20px;
+				border-radius: 50%;
+				background: var(--primary);
+				border: 4px solid white;
+				box-shadow: 0 0 0 2px var(--primary);
+			}
+
+			.timeline-content {
+				background: white;
+				padding: 1.5rem;
+				border-radius: 8px;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+			}
+
+			.timeline-date {
+				font-weight: bold;
+				color: var(--primary);
+				margin-bottom: 0.5rem;
+			}
+
+			.badge {
+				display: inline-block;
+				padding: 0.25rem 0.75rem;
+				border-radius: 20px;
+				font-size: 0.8rem;
+				font-weight: 600;
+				margin-right: 0.5rem;
+				margin-bottom: 0.5rem;
+			}
+
+			.badge-primary {
+				background: var(--primary);
+				color: white;
+			}
+
+			.badge-secondary {
+				background: var(--secondary);
+				color: white;
+			}
+
+			.badge-success {
+				background: var(--success);
+				color: white;
+			}
+
+			.badge-warning {
+				background: var(--warning);
+				color: white;
+			}
+
+			.badge-danger {
+				background: var(--danger);
+				color: white;
+			}
+
+			.project-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 20px;
+				margin: 2rem 0;
+			}
+
+			.project-card {
+				background: white;
+				border-radius: 10px;
+				overflow: hidden;
+				box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+				transition: transform 0.3s ease;
+			}
+
+			.project-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+			}
+
+			.project-card-header {
+				padding: 1.5rem;
+				background: var(--primary);
+				color: white;
+			}
+
+			.project-card-body {
+				padding: 1.5rem;
+			}
+
+			.project-card-footer {
+				padding: 1rem 1.5rem;
+				background: var(--gray-light);
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.progress-bar {
+				height: 8px;
+				background: var(--gray-light);
+				border-radius: 4px;
+				overflow: hidden;
+				margin: 1rem 0;
+			}
+
+			.progress {
+				height: 100%;
+				background: var(--success);
+				border-radius: 4px;
+			}
+
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				margin: 1.5rem 0;
+				background: white;
+				border-radius: 8px;
+				overflow: hidden;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+			}
+
+			th,
+			td {
+				padding: 1rem;
+				text-align: left;
+				border-bottom: 1px solid var(--gray-light);
+			}
+
+			th {
+				background: var(--primary);
+				color: white;
+				font-weight: 600;
+			}
+
+			tr:last-child td {
+				border-bottom: none;
+			}
+
+			.tools-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+				gap: 15px;
+				margin: 1.5rem 0;
+			}
+
+			.tool-item {
+				background: white;
+				padding: 1rem;
+				border-radius: 8px;
+				text-align: center;
+				box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+			}
+
+			footer {
+				text-align: center;
+				margin-top: 3rem;
+				padding: 2rem;
+				color: var(--gray);
+				font-size: 0.9rem;
+			}
+
+			@media (max-width: 768px) {
+				.overview-grid,
+				.project-grid,
+				.tools-grid {
+					grid-template-columns: 1fr;
+				}
+
+				.timeline {
+					padding-left: 20px;
+				}
+
+				.timeline-item::before {
+					left: -28px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>Frontend Developer Roadmap</h1>
+				<p>6-Month Comprehensive Plan with Real-World Projects</p>
+			</header>
+
+			<section>
+				<h2>Overview</h2>
+				<div class="overview-grid">
+					<div class="card">
+						<div class="card-header">
+							<div class="card-icon">📅</div>
+							<h3>Duration</h3>
+						</div>
+						<p>
+							<strong>26 weeks</strong> (5 days/week, 2-4 hours daily)<br />
+							≈ 130 focused sessions
+						</p>
+					</div>
+
+					<div class="card">
+						<div class="card-header">
+							<div class="card-icon">🎯</div>
+							<h3>Approach</h3>
+						</div>
+						<p>
+							Project-focused learning with emphasis on building real
+							applications, professional practices, and portfolio development.
+						</p>
+					</div>
+
+					<div class="card">
+						<div class="card-header">
+							<div class="card-icon">🚀</div>
+							<h3>Goals</h3>
+						</div>
+						<p>
+							Transform from beginner to expert frontend developer capable of
+							building production-ready applications.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2>Learning Path</h2>
+
+				<div class="timeline">
+					<div class="timeline-item">
+						<div class="timeline-date">Month 1</div>
+						<div class="timeline-content">
+							<h3>Foundations & Responsive Design</h3>
+							<p>Master semantic HTML, modern CSS, and responsive layouts</p>
+							<div class="badge badge-primary">HTML5</div>
+							<div class="badge badge-primary">CSS3</div>
+							<div class="badge badge-primary">Accessibility</div>
+							<div class="badge badge-primary">Responsive Design</div>
+							<p>
+								<strong>Projects:</strong> Professional portfolio, Responsive
+								product catalog
+							</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-date">Month 2</div>
+						<div class="timeline-content">
+							<h3>Advanced CSS & Frameworks</h3>
+							<p>Develop efficiency with CSS architectures and frameworks</p>
+							<div class="badge badge-secondary">SASS/SCSS</div>
+							<div class="badge badge-secondary">Tailwind CSS</div>
+							<div class="badge badge-secondary">Animations</div>
+							<div class="badge badge-secondary">Dark Mode</div>
+							<p>
+								<strong>Projects:</strong> Interactive dashboard, Tailwind
+								remake projects
+							</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-date">Month 3</div>
+						<div class="timeline-content">
+							<h3>JavaScript Mastery</h3>
+							<p>Achieve JavaScript fluency and DOM manipulation expertise</p>
+							<div class="badge badge-success">ES6+</div>
+							<div class="badge badge-success">Async JS</div>
+							<div class="badge badge-success">DOM APIs</div>
+							<div class="badge badge-success">Browser APIs</div>
+							<p>
+								<strong>Projects:</strong> Task management app, Weather
+								dashboard
+							</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-date">Month 4</div>
+						<div class="timeline-content">
+							<h3>React Fundamentals</h3>
+							<p>Build production-ready React applications</p>
+							<div class="badge badge-warning">React</div>
+							<div class="badge badge-warning">JSX</div>
+							<div class="badge badge-warning">Hooks</div>
+							<div class="badge badge-warning">Context API</div>
+							<p>
+								<strong>Projects:</strong> Note-taking app, E-commerce shopping
+								cart
+							</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-date">Month 5</div>
+						<div class="timeline-content">
+							<h3>Advanced React & Real-World Apps</h3>
+							<p>Develop complex applications with professional tooling</p>
+							<div class="badge badge-danger">State Management</div>
+							<div class="badge badge-danger">Testing</div>
+							<div class="badge badge-danger">Authentication</div>
+							<div class="badge badge-danger">API Integration</div>
+							<p>
+								<strong>Projects:</strong> Billing system, Full-stack app with
+								auth
+							</p>
+						</div>
+					</div>
+
+					<div class="timeline-item">
+						<div class="timeline-date">Month 6</div>
+						<div class="timeline-content">
+							<h3>Expert Topics & Capstone Project</h3>
+							<p>
+								Master advanced integrations and deploy complete applications
+							</p>
+							<div class="badge badge-primary">Payments</div>
+							<div class="badge badge-secondary">Maps</div>
+							<div class="badge badge-success">PWA</div>
+							<div class="badge badge-warning">Deployment</div>
+							<p>
+								<strong>Projects:</strong> E-commerce store, Service
+								marketplace, Capstone project
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2>Real-World Projects</h2>
+
+				<div class="project-grid">
+					<div class="project-card">
+						<div class="project-card-header">
+							<h3>Billing Management System</h3>
+						</div>
+						<div class="project-card-body">
+							<p>
+								Complete invoice and payment management system with client
+								database and reporting.
+							</p>
+							<div class="progress-bar">
+								<div class="progress" style="width: 70%"></div>
+							</div>
+							<div class="badge badge-primary">React</div>
+							<div class="badge badge-primary">PDF Generation</div>
+							<div class="badge badge-primary">Chart.js</div>
+						</div>
+						<div class="project-card-footer">
+							<span>Month 5</span>
+							<span>Advanced</span>
+						</div>
+					</div>
+
+					<div class="project-card">
+						<div class="project-card-header">
+							<h3>E-Commerce Platform</h3>
+						</div>
+						<div class="project-card-body">
+							<p>
+								Full-featured online store with product catalog, cart,
+								authentication, and payment processing.
+							</p>
+							<div class="progress-bar">
+								<div class="progress" style="width: 60%"></div>
+							</div>
+							<div class="badge badge-secondary">React</div>
+							<div class="badge badge-secondary">Stripe</div>
+							<div class="badge badge-secondary">Node.js</div>
+						</div>
+						<div class="project-card-footer">
+							<span>Month 6</span>
+							<span>Expert</span>
+						</div>
+					</div>
+
+					<div class="project-card">
+						<div class="project-card-header">
+							<h3>Service Marketplace</h3>
+						</div>
+						<div class="project-card-body">
+							<p>
+								Platform connecting service providers with customers, featuring
+								booking, maps, and messaging.
+							</p>
+							<div class="progress-bar">
+								<div class="progress" style="width: 50%"></div>
+							</div>
+							<div class="badge badge-success">React</div>
+							<div class="badge badge-success">WebSockets</div>
+							<div class="badge badge-success">Mapbox</div>
+						</div>
+						<div class="project-card-footer">
+							<span>Month 6</span>
+							<span>Expert</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2>Tools & Technologies</h2>
+
+				<div class="tools-grid">
+					<div class="tool-item">Vite</div>
+					<div class="tool-item">React</div>
+					<div class="tool-item">TypeScript</div>
+					<div class="tool-item">Tailwind CSS</div>
+					<div class="tool-item">Redux Toolkit</div>
+					<div class="tool-item">Zustand</div>
+					<div class="tool-item">Jest</div>
+					<div class="tool-item">Testing Library</div>
+					<div class="tool-item">Cypress</div>
+					<div class="tool-item">Stripe</div>
+					<div class="tool-item">Mapbox</div>
+					<div class="tool-item">Cloudinary</div>
+					<div class="tool-item">Vercel</div>
+					<div class="tool-item">Netlify</div>
+					<div class="tool-item">GitHub Actions</div>
+				</div>
+			</section>
+
+			<section>
+				<h2>Success Metrics</h2>
+
+				<table>
+					<thead>
+						<tr>
+							<th>Metric</th>
+							<th>Target</th>
+							<th>Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Deployed Projects</td>
+							<td>8+ production projects</td>
+							<td><span class="badge badge-warning">In Progress</span></td>
+						</tr>
+						<tr>
+							<td>Lighthouse Performance</td>
+							<td>90+ score on all projects</td>
+							<td><span class="badge badge-warning">In Progress</span></td>
+						</tr>
+						<tr>
+							<td>Test Coverage</td>
+							<td>>80% coverage</td>
+							<td><span class="badge badge-warning">In Progress</span></td>
+						</tr>
+						<tr>
+							<td>Portfolio Website</td>
+							<td>Complete with case studies</td>
+							<td><span class="badge badge-success">Completed</span></td>
+						</tr>
+						<tr>
+							<td>GitHub Profile</td>
+							<td>Active with green contribution graph</td>
+							<td><span class="badge badge-warning">In Progress</span></td>
+						</tr>
+					</tbody>
+				</table>
+			</section>
+
+			<section>
+				<h2>Weekly Routine</h2>
+
+				<div class="card">
+					<div class="card-header">
+						<div class="card-icon">📅</div>
+						<h3>Optimal Schedule</h3>
+					</div>
+					<p>
+						<strong>Monday-Wednesday:</strong> Learning and implementation<br />
+						<strong>Thursday:</strong> Testing and refinement<br />
+						<strong>Friday:</strong> Deployment and documentation<br />
+						<strong>Weekend:</strong> Review and planning
+					</p>
+
+					<p>
+						<strong>Daily:</strong> 30-45 minutes of problem-solving
+						(algorithms, debugging)<br />
+						<strong>Weekly:</strong> Deploy something small<br />
+						<strong>Bi-weekly:</strong> Record demo and update portfolio
+					</p>
+				</div>
+			</section>
+
+			<footer>
+				<p>Frontend Developer Roadmap - 6 Month Plan</p>
+				<p>© 2023 - Designed for professional frontend development mastery</p>
+			</footer>
+		</div>
+	</body>
+</html>
